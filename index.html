@@ -111,7 +111,7 @@ const FAM = {
 };
 const CATS = [
   ['Lo que aprendés (dorado)', [
-    ['Nivel inicial','dorado',['NIVEL','INICIAL']], ['Nivel intermedio','dorado',['NIVEL','INTERMEDIO']], ['Nivel avanzado','dorado',['NIVEL','AVANZADO']],
+    ['Nivel inicial','dorado',['CURSO DE RESINA','NIVEL INICIAL']], ['Nivel intermedio','dorado',['CURSO DE RESINA','NIVEL INTERMEDIO']], ['Nivel avanzado','dorado',['CURSO DE RESINA','NIVEL AVANZADO']],
     ['Clase a la gorra','dorado',['CLASE A','LA GORRA']], ['Intensivo Etapa 1','dorado',['INTENSIVO','ETAPA 1']], ['Intensivo Etapa 2','dorado',['INTENSIVO','ETAPA 2']],
     ['Curso online','dorado',['CURSO','ONLINE']], ['Alumnos','dorado',['ALUMNOS']] ]],
   ['Contenido útil (crema)', [ ['App SEBROX','crema',['APP','SEBROX']], ['Tips','crema',['TIPS']], ['Mentalidad','crema',['MENTALIDAD']] ]],
@@ -213,17 +213,17 @@ function dibujar(){
 
   // Sello rectangular (doble borde)
   if (!document.getElementById('sinSello').checked) {
-    ctx.font = "45px SxBlack"; ctx.letterSpacing = '7px';
+    ctx.font = "56px SxBlack"; ctx.letterSpacing = '6px';
     const lineas = cat[2];
     const anchoTxt = Math.max(...lineas.map(l => ctx.measureText(l).width));
-    const pi = 30, alto = lineas.length * 54 + 34;
+    const pi = 30, alto = lineas.length * 66 + 34;
     const w = anchoTxt + pi * 2, h = alto;
     const x = M + 12, y = TOP; // sello arriba a la izquierda (arriba a la derecha va el ícono de video)
     ctx.fillStyle = f.sf; rr(x - 12, y - 12, w + 24, h + 24, 14); ctx.fill();
     ctx.lineWidth = 9; ctx.strokeStyle = f.sb; rr(x - 12, y - 12, w + 24, h + 24, 14); ctx.stroke();
     ctx.lineWidth = 4; rr(x, y, w, h, 4); ctx.stroke();
     ctx.fillStyle = f.st; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    lineas.forEach((l, i) => ctx.fillText(l, x + w / 2 + 3, y + 17 + 27 + i * 54));
+    lineas.forEach((l, i) => ctx.fillText(l, x + w / 2 + 3, y + 17 + 33 + i * 66));
     ctx.letterSpacing = '0px';
   }
 
